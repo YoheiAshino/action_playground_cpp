@@ -1,0 +1,67 @@
+Service / Topic との違い / Difference from Service and Topic
+なぜ Action を使うのか / Why Action?
+
+日本語
+
+実行に時間がかかる処理を扱える
+
+途中経過（feedback）を受け取れる
+
+処理のキャンセルが可能
+
+最終結果を明示的に受け取れる
+
+English
+
+Suitable for long-running tasks
+
+Provides intermediate feedback
+
+Supports cancellation
+
+Returns an explicit final result
+
+通信方式の使い分け / How to choose
+
+Topic
+状態やイベントを継続的に配信したい場合
+(sensor data, state, odometry)
+
+Service
+即時に結果が欲しい一度きりの処理
+(configuration, initialization, query)
+
+Action
+時間がかかり、途中経過やキャンセルが必要な処理
+(navigation, manipulation, planning)
+
+設計メモ / Design Notes
+日本語
+
+Action は 非同期処理を前提とした通信方式
+
+Service のように呼び出し側をブロックしない
+
+ユーザー操作や外部イベントに応じた中断が可能
+
+English
+
+Actions are designed for asynchronous execution
+
+Unlike Services, the client is not blocked
+
+Execution can be interrupted based on user or external events
+
+Related / 関連
+
+topic_qos_playground_cpp
+
+service_playground_cpp
+
+Next
+
+Action Client を C++ で明示的に実装
+
+Service / Action を同一処理で比較
+
+実ロボット用途（navigation, arm control）を想定した拡張
